@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" role="img" aria-labelledby="title desc">
+  <title id="title">Anatomi container HTML pada dashboard</title>
+  <desc id="desc">Diagram dashboard yang menunjukkan penggunaan main, aside, header, section, article, div, dan span.</desc>
+  <style>
+    .label { font: 700 15px Arial, sans-serif; fill: #0e503e; }
+    .small { font: 13px Arial, sans-serif; fill: #60756d; }
+    .tag { font: 700 13px monospace; fill: #ffffff; }
+    .note { font: 12px Arial, sans-serif; fill: #315f52; }
+    .line { stroke: #18a784; stroke-width: 2; fill: none; stroke-dasharray: 5 5; }
+  </style>
+  <rect width="1440" height="920" fill="#f3f7f5"/>
+  <text x="64" y="58" class="label" font-size="28">Anatomi UI Dashboard</text>
+  <text x="64" y="84" class="small">Elemen HTML adalah kotak atau bagian bermakna yang menyusun satu halaman.</text>
+
+  <rect x="54" y="120" width="910" height="730" rx="22" fill="#ffffff" stroke="#cfe1d9" stroke-width="2"/>
+  <rect x="74" y="140" width="184" height="690" rx="17" fill="#0e503e"/>
+  <rect x="94" y="166" width="65" height="29" rx="14" fill="#ffffff22"/>
+  <text x="107" y="186" class="tag">&lt;aside&gt;</text>
+  <text x="96" y="235" fill="#ffffff" font-family="Arial" font-size="22" font-weight="700">DLH Monitor</text>
+  <text x="96" y="260" fill="#c6e8dd" font-family="Arial" font-size="12">Navigasi aplikasi</text>
+  <rect x="94" y="316" width="144" height="43" rx="11" fill="#ffffff"/>
+  <text x="113" y="343" class="label">Overview</text>
+  <text x="113" y="397" fill="#d6efe5" font-family="Arial" font-size="14">Posts</text>
+
+  <rect x="279" y="140" width="665" height="690" rx="17" fill="#fbfdfc" stroke="#dce8e2"/>
+  <rect x="299" y="160" width="64" height="29" rx="14" fill="#0e503e"/>
+  <text x="312" y="180" class="tag">&lt;main&gt;</text>
+
+  <rect x="319" y="211" width="585" height="110" rx="14" fill="#ffffff" stroke="#dce8e2"/>
+  <rect x="338" y="230" width="79" height="27" rx="13" fill="#0e503e"/>
+  <text x="350" y="248" class="tag">&lt;header&gt;</text>
+  <text x="338" y="284" class="label" font-size="23">Dashboard Monitoring Sampah</text>
+  <text x="338" y="305" class="small">Judul dan pengantar halaman</text>
+
+  <rect x="319" y="343" width="585" height="196" rx="14" fill="#eaf7f2" stroke="#b8decf"/>
+  <rect x="338" y="362" width="87" height="27" rx="13" fill="#0e503e"/>
+  <text x="350" y="380" class="tag">&lt;section&gt;</text>
+  <text x="338" y="414" class="small">Satu kelompok konten bertema: ringkasan monitoring</text>
+  <rect x="338" y="438" width="165" height="77" rx="12" fill="#ffffff" stroke="#dce8e2"/>
+  <rect x="523" y="438" width="165" height="77" rx="12" fill="#ffffff" stroke="#dce8e2"/>
+  <rect x="708" y="438" width="165" height="77" rx="12" fill="#ffffff" stroke="#dce8e2"/>
+  <text x="357" y="465" class="label">Unggahan relevan</text><text x="357" y="492" class="label" font-size="25">128</text>
+  <text x="542" y="465" class="label">Prioritas tinggi</text><text x="542" y="492" class="label" font-size="25">6</text>
+  <text x="727" y="465" class="label">Aspek dominan</text><text x="727" y="492" class="label" font-size="18">TPS penuh</text>
+  <rect x="350" y="450" width="77" height="23" rx="11" fill="#dcf6ed" opacity=".9"/>
+  <text x="361" y="466" class="note">&lt;article&gt;</text>
+
+  <rect x="319" y="561" width="585" height="245" rx="14" fill="#ffffff" stroke="#dce8e2"/>
+  <rect x="338" y="580" width="87" height="27" rx="13" fill="#0e503e"/>
+  <text x="350" y="598" class="tag">&lt;section&gt;</text>
+  <text x="338" y="634" class="label">Peta Persebaran Keluhan</text>
+  <rect x="338" y="652" width="546" height="132" rx="12" fill="#eaf3ef"/>
+  <rect x="388" y="675" width="128" height="73" rx="40" fill="#fff0bc" stroke="#ffffff" stroke-width="4"/>
+  <rect x="534" y="668" width="182" height="90" rx="48" fill="#ffdfdf" stroke="#ffffff" stroke-width="4"/>
+  <circle cx="625" cy="714" r="12" fill="#d43d36" stroke="#ffffff" stroke-width="4"/>
+  <rect x="354" y="665" width="61" height="22" rx="11" fill="#ffffff" opacity=".95"/>
+  <text x="362" y="680" class="note">&lt;div&gt;</text>
+
+  <path d="M258 179 C1020 179, 1010 182, 1025 182" class="line"/>
+  <rect x="1038" y="147" width="340" height="78" rx="13" fill="#ffffff" stroke="#b8decf"/>
+  <text x="1058" y="176" class="label">&lt;aside&gt; = bagian samping</text>
+  <text x="1058" y="201" class="small">Cocok untuk sidebar atau konten pelengkap.</text>
+
+  <path d="M944 174 C1000 174, 1003 276, 1025 276" class="line"/>
+  <rect x="1038" y="241" width="340" height="78" rx="13" fill="#ffffff" stroke="#b8decf"/>
+  <text x="1058" y="270" class="label">&lt;main&gt; = isi utama</text>
+  <text x="1058" y="295" class="small">Biasanya hanya satu per halaman.</text>
+
+  <path d="M904 266 C991 266, 994 369, 1025 369" class="line"/>
+  <rect x="1038" y="334" width="340" height="78" rx="13" fill="#ffffff" stroke="#b8decf"/>
+  <text x="1058" y="363" class="label">&lt;header&gt; = kepala bagian</text>
+  <text x="1058" y="388" class="small">Judul, deskripsi, atau kontrol halaman.</text>
+
+  <path d="M904 410 C990 410, 997 463, 1025 463" class="line"/>
+  <rect x="1038" y="428" width="340" height="100" rx="13" fill="#ffffff" stroke="#b8decf"/>
+  <text x="1058" y="457" class="label">&lt;section&gt; = kelompok bertema</text>
+  <text x="1058" y="482" class="small">Contoh: ringkasan, peta, atau daftar unggahan.</text>
+  <text x="1058" y="507" class="small">Umumnya punya heading sendiri.</text>
+
+  <path d="M427 461 C850 461, 908 587, 1025 587" class="line"/>
+  <rect x="1038" y="552" width="340" height="100" rx="13" fill="#ffffff" stroke="#b8decf"/>
+  <text x="1058" y="581" class="label">&lt;article&gt; = item mandiri</text>
+  <text x="1058" y="606" class="small">Satu card metrik atau satu unggahan.</text>
+  <text x="1058" y="631" class="small">Masuk akal meski dipisahkan dari halaman.</text>
+
+  <path d="M415 675 C857 675, 902 711, 1025 711" class="line"/>
+  <rect x="1038" y="676" width="340" height="112" rx="13" fill="#ffffff" stroke="#b8decf"/>
+  <text x="1058" y="705" class="label">&lt;div&gt; dan &lt;span&gt;</text>
+  <text x="1058" y="730" class="small">div: wadah layout tanpa arti khusus.</text>
+  <text x="1058" y="755" class="small">span: penanda kecil di dalam satu baris teks.</text>
+  <text x="1058" y="776" class="note">Contoh: label status atau bagian kata.</text>
+
+  <text x="64" y="886" class="small">Pilih elemen berdasarkan makna konten. Gunakan div saat hanya butuh wadah layout.</text>
+</svg>

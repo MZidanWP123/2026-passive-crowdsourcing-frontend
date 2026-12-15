@@ -1,0 +1,13 @@
+.ui-button { border: 0; border-radius: 999px; min-height: 40px; padding: 0 16px; font-size: 13px; font-weight: 750; transition: background-color 160ms ease, border-color 160ms ease; }
+.ui-button--primary { background: var(--green); color: white; }
+.ui-button--primary:hover { background: #078d6d; }
+.ui-button--secondary { border: 1px solid var(--line); background: white; color: var(--ink); }
+.ui-button--ghost { background: transparent; color: var(--ink); }
+.ui-badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 750; }
+.ui-badge--success { background: #dcf6ed; color: #008a6a; }
+.ui-badge--warning { background: #fff0bf; color: #9d6b00; }
+.ui-badge--danger { background: #ffe0e0; color: #d33e37; }
+.ui-badge--neutral { background: var(--mint); color: var(--ink); }
+.ui-card { border: 1px solid var(--line); border-radius: 18px; background: #ffffffed; }
+.ui-search-input { width: 100%; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; padding: 0 15px; outline: none; color: var(--ink); background: white; }
+.ui-search-input:focus { border-color: var(--green); box-shadow: 0 0 0 3px #09ae8620; }
