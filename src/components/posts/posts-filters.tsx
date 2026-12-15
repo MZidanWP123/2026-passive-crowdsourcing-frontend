@@ -6,7 +6,7 @@ import { formatPlatform, formatPriority, formatStatus } from "@/lib/formatters";
 
 const PLATFORMS = ["instagram", "x", "threads", "tiktok", "facebook"];
 const PRIORITIES = ["high", "medium", "low"];
-const STATUSES = ["need_verification", "unhandled", "in_progress", "resolved"];
+const STATUSES = ["need_verification", "in_progress", "resolved", "irrelevant"];
 
 /** Pastikan nilai filter aktif tetap muncul walau tidak ada di daftar bawaan. */
 function withCurrent(options: string[], current: string | null) {

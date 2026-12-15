@@ -2,8 +2,8 @@ import { createAspectNameMap, getAspects } from "@/features/aspects/aspects.serv
 import { mockAspects } from "@/features/aspects/aspects.mock";
 import type { AspectCategory } from "@/features/aspects/aspects.types";
 import { getMockDashboardSummary } from "./dashboard.mock";
-import { getDashboardSummary } from "./dashboard.service";
-import { DAY_OPTIONS, type DashboardFilters, type DashboardSummary, type DayOption } from "./dashboard.types";
+import { getDashboardSummary, getMapPoints } from "./dashboard.service";
+import { DAY_OPTIONS, DEFAULT_DAYS, type DashboardFilters, type DashboardSummary, type DayOption, type MapPointsResponse } from "./dashboard.types";
 
 export type DataSource = "api" | "mock";
 
@@ -11,6 +11,8 @@ export type DashboardPageData = {
   filters: DashboardFilters;
   summary: DashboardSummary;
   aspects: AspectCategory[];
+  /** null bila data peta gagal dimuat (peta tidak memakai data contoh). */
+  map: MapPointsResponse | null;
   source: DataSource;
   /** Pesan galat bila sebagian/seluruh data jatuh ke mock. */
   errors: string[];
@@ -27,7 +29,7 @@ export function parseDashboardFilters(searchParams: SearchParams): DashboardFilt
   const platform = first(searchParams.platform)?.trim().toLowerCase();
 
   return {
-    days: (DAY_OPTIONS as readonly number[]).includes(days) ? (days as DayOption) : 7,
+    days: (DAY_OPTIONS as readonly number[]).includes(days) ? (days as DayOption) : DEFAULT_DAYS,
     platform: platform || null,
   };
 }
@@ -52,7 +54,11 @@ function describe(error: unknown) {
 
 export async function loadDashboardPageData(searchParams: SearchParams): Promise<DashboardPageData> {
   const filters = parseDashboardFilters(searchParams);
-  const [summaryResult, aspectsResult] = await Promise.allSettled([getDashboardSummary(filters), getAspects()]);
+  const [summaryResult, aspectsResult, mapResult] = await Promise.allSettled([
+    getDashboardSummary(filters),
+    getAspects(),
+    getMapPoints(filters),
+  ]);
   const errors: string[] = [];
 
   const summary = summaryResult.status === "fulfilled" ? summaryResult.value : getMockDashboardSummary(filters);
@@ -60,11 +66,13 @@ export async function loadDashboardPageData(searchParams: SearchParams): Promise
 
   const aspects = aspectsResult.status === "fulfilled" ? aspectsResult.value : mockAspects;
   if (aspectsResult.status === "rejected") errors.push(describe(aspectsResult.reason));
+  if (mapResult.status === "rejected") errors.push(describe(mapResult.reason));
 
   return {
     filters,
     summary: withAspectNames(summary, aspects),
     aspects,
+    map: mapResult.status === "fulfilled" ? mapResult.value : null,
     source: summaryResult.status === "fulfilled" ? "api" : "mock",
     errors,
   };

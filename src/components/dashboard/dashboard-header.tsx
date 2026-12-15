@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { DAY_OPTIONS, type DashboardFilters } from "@/features/dashboard/dashboard.types";
+import { DAY_OPTIONS, type DashboardFilters, type DayOption } from "@/features/dashboard/dashboard.types";
 import { buildDashboardHref } from "@/features/dashboard/dashboard.url";
 import { formatPlatform } from "@/lib/formatters";
+
+const dayLabels: Record<DayOption, string> = { 7: "7 hari", 30: "30 hari", 365: "1 tahun", 3650: "Semua data" };
 
 export function DashboardHeader({ filters }: { filters: DashboardFilters }) {
   return (
@@ -21,7 +23,7 @@ export function DashboardHeader({ filters }: { filters: DashboardFilters }) {
               aria-current={filters.days === days ? "page" : undefined}
               scroll={false}
             >
-              {days === 365 ? "1 tahun" : `${days} hari`}
+              {dayLabels[days]}
             </Link>
           ))}
         </nav>

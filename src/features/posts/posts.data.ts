@@ -63,7 +63,7 @@ export async function loadPostsPageData(searchParams: SearchParams): Promise<Pos
     fetched = postsResult.value;
   } else {
     errors.push(describe(postsResult.reason));
-    fetched = getMockDashboardSummary({ days: 365, platform }).latest_posts;
+    fetched = getMockDashboardSummary({ days: 3650, platform }).latest_posts;
   }
 
   const names = createAspectNameMap(aspects);

@@ -15,9 +15,9 @@ const priorityLabels: Record<string, string> = { high: "Tinggi", medium: "Sedang
 
 const statusLabels: Record<string, string> = {
   need_verification: "Perlu verifikasi",
-  unhandled: "Belum ditangani",
   in_progress: "Sedang ditangani",
   resolved: "Selesai",
+  irrelevant: "Tidak relevan",
 };
 
 function humanize(value: string) {
@@ -47,22 +47,20 @@ export function formatStatus(value: string | null | undefined) {
 }
 
 /** Kelas tone Badge untuk status penanganan. */
-export function statusTone(value: string | null | undefined): "success" | "warning" | "danger" | "neutral" {
+export function statusTone(value: string | null | undefined): "success" | "warning" | "neutral" {
   switch (value?.toLowerCase()) {
     case "resolved":
       return "success";
     case "need_verification":
     case "in_progress":
       return "warning";
-    case "unhandled":
-      return "danger";
     default:
       return "neutral";
   }
 }
 
 const sentimentLabels: Record<string, string> = { positive: "Positif", negative: "Negatif", neutral: "Netral" };
-const precisionLabels: Record<string, string> = { exact: "Titik tepat", subdistrict: "Kelurahan", district: "Kecamatan", city: "Kota", unknown: "Tidak diketahui" };
+const precisionLabels: Record<string, string> = { exact: "Titik tepat", street: "Jalan/tempat", subdistrict: "Kelurahan", district: "Kecamatan", city: "Kota", unknown: "Tidak diketahui" };
 const methodLabels: Record<string, string> = { manual: "Manual", model: "Model NLP", ml: "Model NLP", rule: "Rule-based", hybrid: "Hybrid" };
 
 function mapLabel(labels: Record<string, string>, value: string | null | undefined, empty: string) {

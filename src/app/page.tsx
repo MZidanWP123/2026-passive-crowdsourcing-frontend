@@ -1,10 +1,9 @@
 import { AppShell } from "@/components/layout/app-shell";
-import { AreaMonitor } from "@/components/dashboard/area-monitor";
-import { DashboardFilters } from "@/components/dashboard/dashboard-filters";
 import { DashboardHeader } from "@/components/dashboard/dashboard-header";
 import { DataSourceNotice } from "@/components/dashboard/data-source-notice";
 import { LatestPostsTable } from "@/components/dashboard/latest-posts-table";
 import { MetricCard } from "@/components/dashboard/metric-card";
+import { MonitoringSection } from "@/components/dashboard/monitoring-section";
 import { getLargestMetric, loadDashboardPageData } from "@/features/dashboard/dashboard.data";
 import { DAY_OPTIONS } from "@/features/dashboard/dashboard.types";
 import { buildDashboardHref } from "@/features/dashboard/dashboard.url";
@@ -14,7 +13,7 @@ import "@/components/dashboard/dashboard.css";
 const KNOWN_PLATFORMS = ["instagram", "x", "threads"];
 
 export default async function Home(props: PageProps<"/">) {
-  const { filters, summary, aspects, source, errors } = await loadDashboardPageData(await props.searchParams);
+  const { filters, summary, aspects, map, source, errors } = await loadDashboardPageData(await props.searchParams);
 
   const dominantAspect = getLargestMetric(summary.aspect_counts);
   const dominantDistrict = getLargestMetric(summary.district_counts);
@@ -60,10 +59,7 @@ export default async function Home(props: PageProps<"/">) {
             />
           </section>
 
-          <section className="monitoring-grid">
-            <DashboardFilters filters={filters} platforms={platforms} aspects={aspects.map(({ code, name }) => ({ code, name }))} />
-            <AreaMonitor />
-          </section>
+          <MonitoringSection filters={filters} platforms={platforms} aspects={aspects.map(({ code, name }) => ({ code, name }))} map={map} />
 
           <LatestPostsTable posts={summary.latest_posts} />
         </section>

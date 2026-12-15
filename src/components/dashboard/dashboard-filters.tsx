@@ -1,33 +1,23 @@
-"use client";
-
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { DashboardFilters as Filters } from "@/features/dashboard/dashboard.types";
 import { buildDashboardHref } from "@/features/dashboard/dashboard.url";
-import { formatPlatform } from "@/lib/formatters";
+import { PRIORITIES, type Priority } from "@/features/dashboard/map.utils";
+import { formatPlatform, formatPriority } from "@/lib/formatters";
 
 type AspectOption = { code: string; name: string };
-type Priority = "high" | "medium" | "low";
-
-const priorityOptions: { value: Priority; label: string }[] = [
-  { value: "high", label: "Tinggi" },
-  { value: "medium", label: "Sedang" },
-  { value: "low", label: "Rendah" },
-];
 
 type DashboardFiltersProps = {
   filters: Filters;
   platforms: string[];
   aspects: AspectOption[];
+  aspect: string | null;
+  onAspectChange: (value: string | null) => void;
+  priorities: Priority[];
+  onPriorityToggle: (value: Priority) => void;
 };
 
-export function DashboardFilters({ filters, platforms, aspects }: DashboardFiltersProps) {
-  // Aspek & prioritas belum didukung GET /dashboard/summary, jadi masih state lokal (belum memfilter data).
-  const [aspect, setAspect] = useState<string | null>(null);
-  const [priorities, setPriorities] = useState<Priority[]>(["high", "medium", "low"]);
-  const togglePriority = (value: Priority) =>
-    setPriorities((current) => (current.includes(value) ? current.filter((item) => item !== value) : [...current, value]));
-
+export function DashboardFilters({ filters, platforms, aspects, aspect, onAspectChange, priorities, onPriorityToggle }: DashboardFiltersProps) {
   return (
     <aside className="panel filter-panel">
       <div className="panel-heading">
@@ -52,11 +42,11 @@ export function DashboardFilters({ filters, platforms, aspects }: DashboardFilte
       </FilterGroup>
 
       <FilterGroup title="Aspek">
-        <button type="button" onClick={() => setAspect(null)} className={aspect === null ? "active" : ""}>
+        <button type="button" onClick={() => onAspectChange(null)} className={aspect === null ? "active" : ""}>
           Semua aspek
         </button>
         {aspects.map((item) => (
-          <button type="button" key={item.code} onClick={() => setAspect(item.code)} className={aspect === item.code ? "active" : ""}>
+          <button type="button" key={item.code} onClick={() => onAspectChange(item.code)} className={aspect === item.code ? "active" : ""}>
             {item.name}
           </button>
         ))}
@@ -64,20 +54,21 @@ export function DashboardFilters({ filters, platforms, aspects }: DashboardFilte
 
       <FilterGroup title="Prioritas">
         <div className="priority-options">
-          {priorityOptions.map((item) => (
+          {PRIORITIES.map((value) => (
             <button
               type="button"
-              key={item.value}
-              onClick={() => togglePriority(item.value)}
-              className={`${item.value} ${priorities.includes(item.value) ? "" : "muted"}`}
+              key={value}
+              aria-pressed={priorities.includes(value)}
+              onClick={() => onPriorityToggle(value)}
+              className={`${value} ${priorities.includes(value) ? "" : "muted"}`}
             >
-              {item.label}
+              {formatPriority(value)}
             </button>
           ))}
         </div>
       </FilterGroup>
 
-      <p className="filter-note">Filter platform dan periode sudah terhubung ke API. Filter aspek dan prioritas menunggu dukungan endpoint.</p>
+      <p className="filter-note">Platform dan periode berlaku untuk seluruh dashboard. Aspek dan prioritas berlaku untuk peta dan detail area.</p>
     </aside>
   );
 }
